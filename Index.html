@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomKa.QE | Official Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #0b0c10; color: #a1a1aa; user-select: none; }
+        .bg-dark-header { background: rgba(21, 23, 34, 0.98); }
+        .card-gradient { background: linear-gradient(180deg, rgba(30, 32, 45, 0.5) 0%, rgba(15, 17, 26, 0.8) 100%); }
+        .glow-blue { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+        .active-nav { color: white !important; border-bottom: 2px solid #3b82f6; }
+        .rule-card { background: rgba(21, 23, 34, 0.6); border-left: 4px solid #3b82f6; transition: 0.3s; }
+        .rule-card:hover { background: rgba(30, 32, 45, 0.8); transform: translateX(5px); }
+        
+        /* Стили для лидеров */
+        .rank-1 { background: linear-gradient(90deg, rgba(234, 179, 8, 0.1) 0%, transparent 100%); border-left: 3px solid #eab308; }
+        .rank-2 { background: linear-gradient(90deg, rgba(148, 163, 184, 0.1) 0%, transparent 100%); border-left: 3px solid #94a3b8; }
+        .rank-3 { background: linear-gradient(90deg, rgba(180, 83, 9, 0.1) 0%, transparent 100%); border-left: 3px solid #b45309; }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f111a; }
+        ::-webkit-scrollbar-thumb { background: #2d3248; border-radius: 10px; }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <div class="flex-1 flex flex-col overflow-y-auto relative">
+        
+        <header class="flex items-center justify-between bg-dark-header p-4 px-10 border-b border-white/5 sticky top-0 z-50 backdrop-blur-md">
+            <div class="flex items-center gap-4 cursor-pointer" onclick="switchTab('home')">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                    <span class="text-white font-black text-xl italic">B</span>
+                </div>
+                <h1 class="text-white font-black tracking-tighter text-xl">BOOMKA.QE</h1>
+            </div>
+
+            <nav class="flex gap-8">
+                <button onclick="switchTab('home')" id="btn-home" class="nav-btn text-sm font-bold uppercase py-2 active-nav transition-all">Главная</button>
+                <button onclick="switchTab('shop')" id="btn-shop" class="nav-btn text-sm font-bold uppercase py-2 hover:text-white transition-all">Магазин</button>
+                <button onclick="switchTab('leaders')" id="btn-leaders" class="nav-btn text-sm font-bold uppercase py-2 hover:text-white transition-all">Лидеры</button>
+                <button onclick="switchTab('bans')" id="btn-bans" class="nav-btn text-sm font-bold uppercase py-2 hover:text-white transition-all">Баны</button>
+                <button onclick="switchTab('rules')" id="btn-rules" class="nav-btn text-sm font-bold uppercase py-2 hover:text-white transition-all">Правила</button>
+            </nav>
+
+            <button onclick="alert('Перенаправление на Steam...')" class="bg-[#4b69ff] hover:bg-blue-500 text-white px-6 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition-all glow-blue">
+                Войти через Steam
+            </button>
+        </header>
+
+        <main class="p-10">
+            
+            <section id="tab-home" class="tab-content block">
+                <div class="flex justify-center gap-10 mb-16">
+                    <div class="relative group cursor-pointer" onclick="switchTab('shop')">
+                        <div class="w-72 h-[400px] rounded-3xl overflow-hidden border border-white/5 relative bg-[#151722] hover:border-blue-500/50 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c10] to-transparent z-10"></div>
+                            <div class="absolute bottom-6 left-0 right-0 text-center z-20">
+                                <h2 class="text-4xl font-black text-white italic mb-2 tracking-tighter">STANDART</h2>
+                                <span class="text-blue-500 font-bold text-sm">ОНЛАЙН: 0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative group cursor-pointer" onclick="switchTab('shop')">
+                        <div class="w-72 h-[400px] rounded-3xl overflow-hidden border border-white/5 relative bg-[#151722] hover:border-green-500/50 transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c10] to-transparent z-10"></div>
+                            <div class="absolute bottom-6 left-0 right-0 text-center z-20">
+                                <h2 class="text-4xl font-black text-white italic mb-2 tracking-tighter">PUBLIC</h2>
+                                <span class="text-green-500 font-bold text-sm">ОНЛАЙН: 259</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <div class="bg-[#151722] p-6 rounded-2xl text-center border border-white/5">
+                        <p class="text-gray-500 text-[10px] uppercase font-bold mb-1">Премиум игроков</p>
+                        <p class="text-2xl font-black text-blue-400 italic">1 259</p>
+                    </div>
+                    <div class="bg-[#151722] p-6 rounded-2xl text-center border border-white/5">
+                        <p class="text-gray-500 text-[10px] uppercase font-bold mb-1">Администраторов</p>
+                        <p class="text-2xl font-black text-blue-400 italic">1 218</p>
+                    </div>
+                    <div class="bg-[#151722] p-6 rounded-2xl text-center border border-white/5">
+                        <p class="text-gray-500 text-[10px] uppercase font-bold mb-1">Всего игроков</p>
+                        <p class="text-2xl font-black text-blue-400 italic">230 642</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-shop" class="tab-content hidden max-w-6xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-black text-white italic uppercase tracking-tighter">Магазин привилегий</h2>
+                    <p class="text-gray-500 text-sm mt-2">Привилегии выдаются автоматически сразу после оплаты</p>
+                </div>
+                <div class="grid grid-cols-3 gap-8">
+                    <div class="card-gradient p-8 rounded-[2rem] border border-white/5 hover:border-blue-500/50 transition-all">
+                        <h3 class="text-blue-500 font-black text-xl mb-4 italic">VIP</h3>
+                        <ul class="text-sm space-y-3 mb-8 text-gray-400">
+                            <li>• Префикс [VIP] в чате</li>
+                            <li>• Доступ к скинчейнджеру</li>
+                            <li>• Иммунитет к кику (AFK)</li>
+                        </ul>
+                        <div class="text-3xl font-black text-white mb-6">150₽ <span class="text-xs font-normal text-gray-600">/ мес</span></div>
+                        <button onclick="buyItem('VIP')" class="w-full py-4 bg-blue-600/10 border border-blue-600/50 text-blue-500 rounded-2xl font-bold hover:bg-blue-600 hover:text-white transition-all">Купить</button>
+                    </div>
+                    <div class="card-gradient p-8 rounded-[2rem] border-2 border-blue-600 shadow-[0_0_30px_rgba(37,99,235,0.2)] relative scale-105">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-[10px] px-4 py-1 rounded-full font-black uppercase">Популярное</div>
+                        <h3 class="text-blue-400 font-black text-xl mb-4 italic">PREMIUM</h3>
+                        <ul class="text-sm space-y-3 mb-8 text-gray-300">
+                            <li>• Все функции VIP</li>
+                            <li>• Кастомные модели персонажей</li>
+                            <li>• Трейлы при прыжках</li>
+                            <li>• Двойной прыжок (DoubleJump)</li>
+                        </ul>
+                        <div class="text-3xl font-black text-white mb-6">350₽ <span class="text-xs font-normal text-gray-600">/ мес</span></div>
+                        <button onclick="buyItem('PREMIUM')" class="w-full py-4 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition-all glow-blue">Купить сейчас</button>
+                    </div>
+                    <div class="card-gradient p-8 rounded-[2rem] border border-white/5 hover:border-purple-500/50 transition-all">
+                        <h3 class="text-purple-500 font-black text-xl mb-4 italic">ADMIN</h3>
+                        <ul class="text-sm space-y-3 mb-8 text-gray-400">
+                            <li>• Полная админ-панель</li>
+                            <li>• Бан/Мут/Кик игроков</li>
+                            <li>• Доступ к логам сервера</li>
+                            <li>• Резервный слот</li>
+                        </ul>
+                        <div class="text-3xl font-black text-white mb-6">800₽ <span class="text-xs font-normal text-gray-600">/ навсегда</span></div>
+                        <button onclick="buyItem('ADMIN')" class="w-full py-4 bg-purple-600/10 border border-purple-600/50 text-purple-500 rounded-2xl font-bold hover:bg-purple-600 hover:text-white transition-all">В корзину</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-leaders" class="tab-content hidden max-w-5xl mx-auto">
+                <h2 class="text-2xl font-black text-white uppercase tracking-widest italic mb-8">Рейтинг игроков</h2>
+                <div class="bg-[#151722] rounded-2xl border border-white/5 overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="text-[10px] text-gray-500 uppercase font-black border-b border-white/5">
+                            <tr>
+                                <th class="p-5">#</th>
+                                <th class="p-5">Никнейм</th>
+                                <th class="p-5">Очки</th>
+                                <th class="p-5">Убийства</th>
+                                <th class="p-5">K/D</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm text-gray-300">
+                            <tr class="rank-1">
+                                <td class="p-5 font-black text-yellow-500">1</td>
+                                <td class="p-5 font-bold text-white italic">quznik</td>
+                                <td class="p-5">273 127</td>
+                                <td class="p-5">47 387</td>
+                                <td class="p-5 text-green-500">2.68</td>
+                            </tr>
+                            <tr class="rank-2">
+                                <td class="p-5 font-black text-slate-400">2</td>
+                                <td class="p-5 font-bold text-white italic">Equal1zer</td>
+                                <td class="p-5">183 758</td>
+                                <td class="p-5">26 918</td>
+                                <td class="p-5 text-green-500">3.26</td>
+                            </tr>
+                            <tr class="rank-3">
+                                <td class="p-5 font-black text-orange-700">3</td>
+                                <td class="p-5 font-bold text-white italic">rudius</td>
+                                <td class="p-5">164 289</td>
+                                <td class="p-5">31 138</td>
+                                <td class="p-5 text-green-500">2.04</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="tab-bans" class="tab-content hidden max-w-5xl mx-auto">
+                <h2 class="text-2xl font-black text-white uppercase tracking-widest italic mb-8">Список блокировок</h2>
+                <div class="bg-[#151722] rounded-2xl border border-white/5 overflow-hidden">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-white/5 text-gray-500 uppercase font-black">
+                            <tr>
+                                <th class="p-5">Игрок</th>
+                                <th class="p-5">Причина</th>
+                                <th class="p-5">Админ</th>
+                                <th class="p-5">Срок</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5">
+                            <tr class="hover:bg-white/[0.02]">
+                                <td class="p-5 text-white font-bold">ToxicBoy_99</td>
+                                <td class="p-5 text-red-400 italic">Оскорбление родных</td>
+                                <td class="p-5 text-gray-400 italic">Admin_Console</td>
+                                <td class="p-5 text-gray-500 font-bold">7 дней</td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.02]">
+                                <td class="p-5 text-white font-bold">Cheater_Pro</td>
+                                <td class="p-5 text-red-400 italic">WallHack (отказ от проверки)</td>
+                                <td class="p-5 text-gray-400 italic">BoomKa</td>
+                                <td class="p-5 text-red-600 font-black">НАВСЕГДА</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="tab-rules" class="tab-content hidden max-w-4xl mx-auto">
+                <h2 class="text-2xl font-black text-white mb-8 italic uppercase">Правила проекта</h2>
+                <div class="grid gap-4 text-sm">
+                    <div class="rule-card p-6 rounded-2xl">
+                        <h4 class="text-blue-500 font-bold mb-2">1. ОБЩИЕ ПОЛОЖЕНИЯ</h4>
+                        <p class="text-gray-400">Заходя на сервер, вы автоматически соглашаетесь с данными правилами. Незнание правил не освобождает от ответственности.</p>
+                    </div>
+                    <div class="rule-card p-6 rounded-2xl">
+                        <h4 class="text-blue-500 font-bold mb-2">2. ЧИТЫ И СОФТ</h4>
+                        <p class="text-gray-400">Использование любого стороннего ПО, дающего преимущество (WH, AIM, Skinchanger сторонний) карается баном навсегда.</p>
+                    </div>
+                    <div class="rule-card p-6 rounded-2xl">
+                        <h4 class="text-blue-500 font-bold mb-2">3. ПРОВЕРКА</h4>
+                        <p class="text-gray-400">Администратор имеет право вызвать вас на проверку. Выход с сервера или отказ — бан на 30 дней.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <aside class="w-80 bg-[#12141d] border-l border-white/5 flex flex-col h-full shadow-2xl">
+        <div class="p-5 bg-[#151722] border-b border-white/5 flex justify-between items-center">
+            <span class="text-white font-black text-xs uppercase tracking-widest flex items-center gap-2">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> Live Chat
+            </span>
+        </div>
+        <div id="chat-box" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs">
+            <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                <p class="text-blue-400 font-bold mb-1">quznik <span class="text-[10px] text-gray-600 float-right italic">11:55</span></p>
+                <p class="text-gray-300">Сервак летит, ФПС стабильный!</p>
+            </div>
+            <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                <p class="text-pink-400 font-bold mb-1">zxxyvi <span class="text-[10px] text-gray-600 float-right italic">11:57</span></p>
+                <p class="text-gray-300">Админ, чекни репорт на 4-м сервере пж</p>
+            </div>
+        </div>
+        <div class="p-4 bg-[#151722] border-t border-white/5">
+            <input type="text" id="chat-input" placeholder="Напиши сообщение..." class="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-blue-500 transition-all">
+        </div>
+    </aside>
+
+    <script>
+        // Функция переключения вкладок
+        function switchTab(tabName) {
+            // Скрываем все
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+                tab.classList.remove('block');
+            });
+            // Показываем нужную
+            const activeTab = document.getElementById('tab-' + tabName);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+                activeTab.classList.add('block');
+            }
+            // Активная кнопка в меню
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-nav'));
+            const clickedBtn = document.getElementById('btn-' + tabName);
+            if (clickedBtn) clickedBtn.classList.add('active-nav');
+        }
+
+        // Имитация покупки
+        function buyItem(name) {
+            const confirmBuy = confirm(`Вы действительно хотите приобрести тариф ${name}?`);
+            if (confirmBuy) {
+                alert(`Перенаправление на страницу оплаты... \nТариф: ${name}`);
+                // Тут в реальном сайте будет: window.location.href = "/pay?item=" + name;
+            }
+        }
+
+        // Работа чата (для красоты)
+        document.getElementById('chat-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter' && this.value.trim() !== "") {
+                const msg = this.value;
+                const chatBox = document.getElementById('chat-box');
+                const div = document.createElement('div');
+                div.className = "bg-blue-600/10 p-3 rounded-xl border border-blue-600/20 shadow-lg";
+                div.innerHTML = `<p class="text-blue-500 font-bold mb-1">Вы <span class="text-[10px] text-gray-600 float-right italic">сейчас</span></p><p class="text-gray-200">${msg}</p>`;
+                chatBox.appendChild(div);
+                this.value = "";
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
